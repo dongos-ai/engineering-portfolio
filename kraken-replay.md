@@ -1,13 +1,32 @@
 # Kraken BTC/USD Replay
 
-This project reconstructs a Kraken spot Level 2 order book from recorded WebSocket messages. The replay viewer lets a reviewer pause, seek, and step through changes to prices and quantities. The engine preserves exact decimal values and applies each message in wire order. It checks the exchange CRC for the top ten levels on each side and waits for a verified snapshot after a gap or mismatch.
+[All projects](README.md) · [Repository](https://github.com/dongos-ai/kraken-replay) · [Download the offline demos](https://github.com/dongos-ai/kraken-replay/archive/refs/heads/main.zip)
 
-## Correctness and performance
+A recorded market feed can look plausible after one lost message. This Python replay engine checks the order book before it publishes the next frame.
 
-Two independent passes over a fixed BTC/USD excerpt produced the same full trace hash across **4,853 verified frames**. An injected missing-update test detected the next checksum mismatch and verified recovery after a fresh snapshot.
+**Try it in a browser.** Extract the ZIP, open `Forecast.html` and go to frame **2497**. The best bid and ask are ten cents apart. Select **Reveal outcome at +1s** to see the spread widen to a dollar. Switch models to compare forecasts for that same observation.
 
-Tracking touched and depth-evicted levels removed a full-book scan from the update path. The final implementation processed a median **30,342 verified updates per second** in whole-file replay. Per-update p99 was **100.2 µs** for parsing, book updates, checksum checks, and diff creation. The latency measurement excludes disk, network, inference, and rendering.
+![The forecast viewer shows the verified order book and a spread widening at frame 2497](https://raw.githubusercontent.com/dongos-ai/kraken-replay/main/docs/forecast.png)
 
-## Forecast experiment
+## When the book falls out of sync
 
-The research pipeline compares historical frequency, logistic regression, and boosted trees on a one-second spread-widening target. It reserves later UTC dates for evaluation and discards labels that would cross gaps or recording boundaries. The real exchange-clock holdout included **91 labeled examples and zero widening events**. Forecast skill and calibration remain unestablished on real data.
+The [replay engine](https://github.com/dongos-ai/kraken-replay/blob/main/kraken_replay/core.py) keeps exact decimal values, applies updates in order and compares the result with the exchange checksum. Two passes over one recorded excerpt yielded the same [trace across 4,853 frames](https://github.com/dongos-ai/kraken-replay/blob/main/results/determinism.json).
+
+The [fault drill](https://github.com/dongos-ai/kraken-replay/blob/main/results/fault-drill.json) drops a message that changes the best ask. The next checksum fails. The engine withholds the remaining **4,847 updates** until it gets a new snapshot. All **296 frames** after recovery agree with a clean replay. The recovery snapshot came from a separate session, so this tests resynchronization without assuming the missing data can be reconstructed.
+
+## What changed the runtime
+
+The original implementation compared every price level after every update. Tracking only touched levels and levels pushed out of the retained depth reduced that work. Both implementations must agree on the state and changes.
+
+| Local Windows benchmark | Median verified updates/s | p99 per accepted update |
+|---|---:|---:|
+| Full comparison | 27,204 and 23,989 | 80.3 and 89.3 µs |
+| Incremental comparison | 32,665 and 33,650 | 60.7 and 57.6 µs |
+
+[First measurements](https://github.com/dongos-ai/kraken-replay/blob/main/results/benchmark-final.json) · [Reversed order](https://github.com/dongos-ai/kraken-replay/blob/main/results/benchmark-order-check.json) · [Benchmark method](https://github.com/dongos-ai/kraken-replay#profiling-and-benchmarking)
+
+Each pair comes from two processes on one machine. The p99 timer covers the update handler. Network time, rendering and model inference are outside it.
+
+## Why the forecast result is tentative
+
+The [held-out study](https://github.com/dongos-ai/kraken-replay/blob/main/results/market-research.json) recorded 113 widening labels in 21,290 overlapping examples across three dates. All 113 came from one date. Boosted trees had the lowest event-weighted Brier score. With at least one second between predictions, just **one of 282 windows** widened and the historical frequency baseline scored best. The ranking depends on the sampling rule.
