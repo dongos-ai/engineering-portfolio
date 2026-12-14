@@ -1,13 +1,29 @@
-# ESCI Search
+# ESCI Product Search
 
-This project studies how to rank relevant products near the top of shopping results when queries encode attributes or exclusions. The system retrieves candidates from about 1.2 million products using BM25 and approximate dense search, fuses the candidate lists, and uses LambdaMART and a short-list cross-encoder reranker. The serving path targets CPUs.
+[All projects](README.md) · [Repository](https://github.com/dongos-ai/esci-product-search) · [Run the evaluator](https://github.com/dongos-ai/esci-product-search#try-the-evaluator)
 
-## Held-out evaluation
+A shopper searches for red running shoes. A red mug lands fourth. Move it down one spot and the top four become relevant, yet the full-list ranking score barely moves.
 
-A registered comparison used 8,956 held-out queries. Against tuned BM25, the FP32 reranker increased full-list nDCG from **0.83653 to 0.86666** and reduced **Irrelevant@4 from 25.09% to 20.55%**, an 18.1% relative reduction. The simultaneous 99.375% interval for the nDCG gain was **+0.02635 to +0.03396**.
+## Two ways to score the same list
 
-The student missed its noninferiority margin against the teacher. A separate int8 versus FP32 comparison met its equivalence margin for the tested operating point. Catalog-level comparisons used bounds for incomplete relevance judgments, and possible starting-checkpoint exposure to the benchmark remains unresolved.
+Run `python scripts/ranking_demo.py` from the repository root with Python 3.12. The [example](https://github.com/dongos-ai/esci-product-search/blob/main/scripts/ranking_demo.py) calls the [study evaluator](https://github.com/dongos-ai/esci-product-search/blob/main/src/esci_search/evaluator.py) without a dataset download or model weights.
 
-## Design decision
+| Mug position in the five-item example | Full-list nDCG | Probability of an irrelevant item in the top four |
+|---|---:|---:|
+| Fourth | 0.99974 | 100% |
+| Tied for fourth | 0.99987 | 50% |
+| Fifth | 1.00000 | 0% |
 
-The evaluation keeps candidate retrieval and reranking comparisons separate. It records the effect of missing judgments and uses query-cluster resampling for uncertainty. That makes it possible to distinguish an improvement on the judged benchmark from an uncertain claim about all available products.
+The synthetic example isolates the cutoff. The **measured comparison** below comes from a separate benchmark.
+
+## Search design
+
+A lexical index matches terms, and a dense index finds similar products in a catalog of **1,215,854 items**. Rank fusion combines the candidates. The learned CPU pipeline uses LambdaMART and a distilled cross-encoder to rerank a shortlist. [Architecture](https://github.com/dongos-ai/esci-product-search/blob/main/docs/design.md)
+
+## Held-out evidence
+
+Across [8,956 judged queries](https://github.com/dongos-ai/esci-product-search/blob/main/results/confirmatory/family1.md), the FP32 student improved full-list nDCG from **0.83653 to 0.86666** over tuned BM25. The share of result lists containing an irrelevant top-four product fell from **25.09% to 20.55%**, an 18.1% relative reduction. The student still missed its prespecified margin against the teacher.
+
+The [catalog study](https://github.com/dongos-ai/esci-product-search/blob/main/results/confirmatory/family2.md) reports bounds because most retrieved products lack judgments. The benchmark cannot establish changes in sales or clicks. Possible exposure of starting checkpoints to the benchmark remains unresolved.
+
+**Authorship and access.** As the [development record](https://github.com/dongos-ai/esci-product-search/blob/main/docs/architecture.md) explains, AI agents wrote the implementation after the initial scaffold at the owner’s request. The repository identifies agent-run measurements. The public copy contains code, reports and aggregate data. Raw data and trained bundles are omitted.

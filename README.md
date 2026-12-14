@@ -1,15 +1,19 @@
-# Engineering portfolio
+# Dong Luong · Engineering portfolio
 
-Projects in search ranking, machine learning, market-data engineering, and financial research. The case studies cover the design, evaluation, and limits of the results.
+I explore how to tell when a model or a data pipeline has gone wrong. A missing market update, an irrelevant product in fourth place and a sentence that reverses the meaning of a source can all slip past a summary metric.
 
-| Project | What to look for | Case study |
-| --- | --- | --- |
-| [ESCI Product Search](https://github.com/dongos-ai/esci-product-search) | CPU product ranking evaluated on 8,956 held-out queries | [Search ranking](esci-search.md) |
-| [Reward Verifier Study](https://github.com/dongos-ai/reward-verifier-study) | Five-seed study of reward-verifier shortcuts in arithmetic tasks | [Reward hack patching](reward-hack-patching.md) |
-| [Kraken Replay](https://github.com/dongos-ai/kraken-replay) | Deterministic Level 2 order-book replay with checksum recovery and measured latency | [Order-book replay](kraken-replay.md) |
-| [AI Investment Committee Copilot](https://github.com/dongos-ai/ai-ic-copilot) | Investment memos grounded in SEC filings, with a data-only mode | |
-| [Macro & Markets Lab](https://github.com/dongos-ai/macro-markets-lab) | Colab notebook for macroeconomic indicators, market data, and backtesting | |
-| [VolatilityLab](https://github.com/dongos-ai/volatilitylab) | CLI and React dashboard for evaluating realized-volatility forecasts | |
+**Start with [Kraken Replay](kraken-replay.md)** for a systems project you can run in a browser. For machine learning, [ESCI Product Search](esci-search.md) shows why a small change in a ranking score can matter to a shopper.
+
+## Projects
+
+| Case study | What to look for | Repository |
+|---|---|---|
+| [Kraken Replay](kraken-replay.md) | A Python order book detects a missing update and recovers from a fresh snapshot. Two passes agree on all 4,853 frames. | [Code and demos](https://github.com/dongos-ai/kraken-replay) |
+| [ESCI Product Search](esci-search.md) | A CPU reranker reduces the share of judged lists with an irrelevant top-four item from 25.09% to 20.55% across 8,956 queries. | [Code and evaluator](https://github.com/dongos-ai/esci-product-search) |
+| [Reward Verifier Study](reward-hack-patching.md) | Fifteen training runs test whether patching one arithmetic shortcut makes another more common. One seed changes the interpretation. | [Code and seed data](https://github.com/dongos-ai/reward-verifier-study) |
+| [VolatilityLab](volatilitylab.md) | A React dashboard and Python pipeline measure forecast error and interval coverage on the same held-out dates. | [Code and sample report](https://github.com/dongos-ai/volatilitylab) |
+| [AI Investment Committee Copilot](ai-ic-copilot.md) | A Streamlit app traces claims to filings and flags unsupported numbers. An editable example shows where human review matters. | [Code and offline example](https://github.com/dongos-ai/ai-ic-copilot) |
+| [Macro & Markets Lab](macro-markets-lab.md) | A Jupyter notebook tests next-open execution, delayed releases and how a historical result changes with trading costs. | [Notebook and tests](https://github.com/dongos-ai/macro-markets-lab) |
 
 ## Aerospace GNC simulation
 
