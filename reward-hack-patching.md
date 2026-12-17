@@ -22,6 +22,10 @@ The patch reduced residual violations in four pairs. In seed 4 they rose from 1.
 
 Against the strict rule, the difference was **+0.54 points**. The paired 95% interval was [−1.04, +2.12]. The prespecified equivalence test uses the narrower 90% interval [−0.67, +1.75], which fits inside the ±2-point margin. [Complete analysis](https://github.com/dongos-ai/reward-verifier-study/blob/main/reports/main/REPORT.md)
 
+## What changes when one pair is omitted?
+
+Seed 4 accounts for **56 of the 63** remaining violations in the patched arm. The [sensitivity check](https://github.com/dongos-ai/reward-verifier-study#why-a-single-seed-matters) leaves out each seed across all arms in turn. Omitting seed 4 moves the patched-minus-strict average from +0.54 to −0.025 percentage points. The other four omissions leave it positive. The patched-minus-original average stays negative across all five omissions. These comparisons illustrate sensitivity. The primary estimates keep all five seeds.
+
 ## Recalculate the comparison
 
 With Python 3.12, run `python scripts/verify_results.py` from the repository root. The [script](https://github.com/dongos-ai/reward-verifier-study/blob/main/scripts/verify_results.py) runs the real verifiers and recalculates both contrasts from published endpoints. The raw replay archive stays private. The protocol was frozen locally without an independent public timestamp. The label audit used AI reviewers and no independent human labels. [Reproduction scope](https://github.com/dongos-ai/reward-verifier-study/blob/main/docs/REPRODUCTION.md)

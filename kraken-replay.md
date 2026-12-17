@@ -14,6 +14,12 @@ The [replay engine](https://github.com/dongos-ai/kraken-replay/blob/main/kraken_
 
 The [fault drill](https://github.com/dongos-ai/kraken-replay/blob/main/results/fault-drill.json) drops a message that changes the best ask. The next checksum fails. The engine withholds the remaining **4,847 updates** until it gets a new snapshot. All **296 frames** after recovery agree with a clean replay. The recovery snapshot came from a separate session, so this tests resynchronization without assuming the missing data can be reconstructed.
 
+## The checksum can pass with a wrong price
+
+Run `python scripts/check_replay.py` with Python 3.10+ in the repository root. It checks the saved trace and two omissions using only the standard library.
+
+Drop [record 2](https://github.com/dongos-ai/kraken-replay/blob/main/results/deep-update.json) instead. At record 3, bid 26 shows $78,027.20 instead of $78,026.80. Both books pass the checksum because it covers just ten levels per side. They agree again at record 4. The [drill](https://github.com/dongos-ai/kraken-replay/blob/main/kraken_replay/drill.py) can compare against the original capture. A live consumer would have only one book. Numbering each saved record provides a separate check for a missing row inside a local recording.
+
 ## What changed the runtime
 
 The original implementation compared every price level after every update. Tracking only touched levels and levels pushed out of the retained depth reduced that work. Both implementations must agree on the state and changes.

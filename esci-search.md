@@ -22,7 +22,7 @@ A lexical index matches terms, and a dense index finds similar products in a cat
 
 ## Held-out evidence
 
-Across [8,956 judged queries](https://github.com/dongos-ai/esci-product-search/blob/main/results/confirmatory/family1.md), the FP32 student improved full-list nDCG from **0.83653 to 0.86666** over tuned BM25. The share of result lists containing an irrelevant top-four product fell from **25.09% to 20.55%**, an 18.1% relative reduction. The student still missed its prespecified margin against the teacher.
+Across [8,956 judged queries](https://github.com/dongos-ai/esci-product-search/blob/main/results/confirmatory/family1.md), the FP32 student improved full-list nDCG from **0.83653 to 0.86666** over tuned BM25. The share of result lists containing an irrelevant top-four product fell from **25.09% to 20.55%**, an 18.1% relative reduction. The teacher scored **0.88179**. The student retained **66.6%** of the teacher’s gain over BM25, but its 0.01512 shortfall exceeded the preset 0.004884 margin. The demo checks all three comparisons against the public per-system scores.
 
 The [catalog study](https://github.com/dongos-ai/esci-product-search/blob/main/results/confirmatory/family2.md) reports bounds because most retrieved products lack judgments. The benchmark cannot establish changes in sales or clicks. Possible exposure of starting checkpoints to the benchmark remains unresolved.
 
