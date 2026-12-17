@@ -1,26 +1,31 @@
 # VolatilityLab
 
-[All projects](README.md) · [Repository](https://github.com/dongos-ai/volatilitylab) · [Sample report](https://github.com/dongos-ai/volatilitylab/blob/main/docs/synthetic-report.md) · [Dashboard setup](https://github.com/dongos-ai/volatilitylab#quick-start)
+[All projects](README.md) · [Repository](https://github.com/dongos-ai/volatilitylab) · [Five-page study](https://github.com/dongos-ai/volatilitylab/blob/main/docs/industry-study.pdf) · [Dashboard setup](https://github.com/dongos-ai/volatilitylab#quick-start)
 
-How well does a forecast perform against a simple alternative, and how often does its uncertainty interval contain the outcome? VolatilityLab answers both questions using one [Python pipeline](https://github.com/dongos-ai/volatilitylab/blob/main/src/pipeline.py) for the command line and a React dashboard.
+**Would a forecast for one industry improve if it could see the other nine?** A Python pipeline compares nine models on the same dates across ten US industries. A FastAPI service and React dashboard expose the forecasts, errors and uncertainty.
 
-![The dashboard compares recent simulated volatility with a forecast range](https://raw.githubusercontent.com/dongos-ai/volatilitylab/main/docs/volatility-landscape.png)
+[![Interactive study showing paired loss differences and cumulative results](https://raw.githubusercontent.com/dongos-ai/volatilitylab/main/docs/industry-study.png)](https://github.com/dongos-ai/volatilitylab/blob/main/docs/industry-study.pdf)
 
-*The dashboard uses simulated prices here. The fixed example below covers a separate window.*
+## Why the benchmark matters
 
-## A comparison you can reproduce
+The 2005–2024 study compares a regression using each industry's own history with a version that adds peer returns. GJR-GARCH is a separate benchmark that reacts differently to positive and negative shocks.
 
-Follow the [offline CLI example](https://github.com/dongos-ai/volatilitylab#offline-cli-quick-check) to generate 2,608 simulated sessions. The model uses trailing measures of volatility over different horizons. At each refit, the training data exclude targets that would still be unknown. Both baselines use the same evaluation dates.
+| Value-weighted forecasts | Change in loss vs own history | Change in loss vs GJR-GARCH |
+|---|---:|---:|
+| Five sessions | 0.68% lower | 3.16% higher |
+| Twenty sessions | 0.95% higher | 10.62% higher |
 
-The holdout includes **463 overlapping 20-session forecasts**, about 23 non-overlapping windows. Lower QLIKE means smaller forecast loss on the variance scale.
+None of the [four planned comparisons](https://github.com/dongos-ai/volatilitylab/blob/main/research/industry/README.md#evidence-for-the-four-planned-comparisons) cleared the multiple-testing threshold. QLIKE measures forecast error on the variance scale. The experiment does not measure trading returns.
 
-| Forecast method | Mean QLIKE |
-|---|---:|
-| HAR-style ridge regression | 0.2154 |
-| Trailing 20-session volatility | 0.3825 |
-| Exponentially weighted average | 0.2946 |
+## Reproduce the comparison
 
-The model improved on trailing volatility in this simulation. The comparison with the exponentially weighted baseline remained inconclusive (p = 0.058). The nominal 80% interval covered **75.2%** of outcomes. These figures describe simulated data only.
+Run `python scripts/check_industry_scores.py` with Python 3.12+ from the repository root. The [script](https://github.com/dongos-ai/volatilitylab/blob/main/scripts/check_industry_scores.py) verifies the published files, recomputes the loss differences and omits one year at a time. A December forecast that matures in January belongs to both years for this check. Later model fits retain their original history.
+
+The [rolling fits](https://github.com/dongos-ai/volatilitylab/blob/main/src/industry/walk.py) train only on outcomes already observable at each forecast date. Consecutive twenty-day forecasts share nineteen returns. The [inference code](https://github.com/dongos-ai/volatilitylab/blob/main/src/evaluation/paired.py) resamples blocks of dates with all industries together.
+
+## When two metrics disagree
+
+A [second experiment](https://github.com/dongos-ai/volatilitylab/blob/main/research/calibration/README.md) tested a correction on a separate, earlier period from 1967 to 1989. Using 504 completed forecasts to adjust the scale cut five-day variance loss by **21.60%**, but absolute volatility error rose by **0.709 percentage points**. GJR-GARCH still recorded lower variance loss. Both periods are historical reconstructions.
 
 ## A test for future information
 
