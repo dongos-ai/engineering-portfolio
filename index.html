@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Dong Luong’s engineering portfolio. Explore six experiments in model evaluation, search ranking, market-data replay and research software."
+    />
+    <meta name="theme-color" content="#f8f8f4" />
+    <meta name="color-scheme" content="light" />
+    <title>Dong Luong — Software engineering &amp; machine learning</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23182f31'/%3E%3Cpath d='M6 24V8h4a8 8 0 0 1 0 16H6m15-16v16h6' fill='none' stroke='%23bdffe1' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/portfolio.css" />
+    <script defer src="assets/examples.js"></script>
+    <script defer src="assets/portfolio.js"></script>
+    <noscript>
+      <style>
+        .paging,
+        .index,
+        #reading,
+        #method {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#experiment" class="skip">Skip to project</a>
+    <div class="page">
+      <header class="masthead">
+        <div class="brand">
+          <svg viewBox="0 0 44 32" width="42" height="32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M1 2h9a14 14 0 0 1 0 28H1zm6 6v16h3a8 8 0 0 0 0-16zM27 2h6v22h10v6H27z"
+            />
+          </svg>
+          <span>Engineering portfolio</span>
+        </div>
+        <nav class="actions" aria-label="More from Dong">
+          <a href="https://github.com/dongos-ai" class="plain"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+          <a href="Dong-Luong-Engineering-Portfolio.pdf" id="pdf" class="pdf" download>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 20 20"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg
+            ><span><span class="long">One-page </span>PDF</span>
+          </a>
+        </nav>
+      </header>
+      <main>
+        <div class="intro">
+          <p class="eyebrow">Software engineering &amp; ML</p>
+          <h1>Dong Luong<span>.</span></h1>
+          <p class="byline">
+            I build tools to evaluate AI models and replay market data. A question I keep coming back to
+            is what a passing test can miss.
+          </p>
+        </div>
+        <nav class="index" aria-label="Explore projects">
+          <div class="index-top">
+            <span class="eyebrow">Selected work</span><span class="index-count">06</span>
+          </div>
+          <div class="links">
+            <a href="#reward" data-project="reward"
+              ><span class="no">01</span><span>Reward Verifier Study</span></a
+            >
+            <a href="#kraken" data-project="kraken"
+              ><span class="no">02</span><span>Kraken Replay</span></a
+            >
+            <a href="#esci" data-project="esci"
+              ><span class="no">03</span><span>ESCI Product Search</span></a
+            >
+            <a href="#copilot" data-project="copilot"
+              ><span class="no">04</span><span>AI Memo Copilot</span></a
+            >
+            <a href="#volatility" data-project="volatility"
+              ><span class="no">05</span><span>VolatilityLab</span></a
+            >
+            <a href="#macro" data-project="macro"
+              ><span class="no">06</span><span>Macro &amp; Markets Lab</span></a
+            >
+          </div>
+          <div class="select-project">
+            <label class="eyebrow" for="choose">Select a project</label>
+            <select id="choose">
+              <option value="reward">01 · Reward Verifier Study</option>
+              <option value="kraken">02 · Kraken Replay</option>
+              <option value="esci">03 · ESCI Product Search</option>
+              <option value="copilot">04 · AI Memo Copilot</option>
+              <option value="volatility">05 · VolatilityLab</option>
+              <option value="macro">06 · Macro &amp; Markets Lab</option>
+            </select>
+          </div>
+        </nav>
+        <article id="experiment" tabindex="-1" aria-labelledby="title">
+          <div class="board" id="board">
+            <div class="board-header">
+              <div class="eyebrow" id="discipline">01 / 06 &nbsp; Model evaluation</div>
+              <div class="paging">
+                <button type="button" id="prev" aria-label="Previous project">
+                  <svg
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M16 10H4m6-6-6 6 6 6" />
+                  </svg>
+                </button>
+                <button type="button" id="next" aria-label="Next project">
+                  <svg
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10h12m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h2 id="title">Reward Verifier Study</h2>
+            <p id="question">
+              In a numbers puzzle, a model can earn a reward just by printing the target. What happens
+              when the grader gets stricter?
+            </p>
+            <div id="controls"></div>
+            <div id="display"></div>
+            <p id="reading"></p>
+            <noscript>
+              <p>
+                The original rule accepted 9,544 answers. Only 828 used every number correctly. Each
+                training group produced 10,000 answers across five seeds.
+              </p>
+              <a href="https://github.com/dongos-ai/engineering-portfolio"
+                >Browse all six projects on GitHub ↗</a
+              >
+            </noscript>
+          </div>
+          <div class="notes">
+            <p id="technology"></p>
+            <div class="jump-links">
+              <a id="source" href="https://github.com/dongos-ai/reward-verifier-study"
+                >Code <span aria-hidden="true">↗</span></a
+              >
+              <a
+                id="evidence"
+                href="https://github.com/dongos-ai/reward-verifier-study/blob/main/reports/main/endpoints.csv"
+                >Evidence <span aria-hidden="true">↗</span></a
+              >
+              <a
+                id="study"
+                href="https://github.com/dongos-ai/engineering-portfolio/blob/main/reward-hack-patching.md"
+                >Case study <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+          <details id="method">
+            <summary>How it works</summary>
+            <div id="explanation"></div>
+          </details>
+          <div role="status" id="announcement" class="sr"></div>
+        </article>
+      </main>
+      <footer>
+        <span>Dong Luong <span class="dot">/</span> 2026</span>
+        <a href="https://github.com/dongos-ai/engineering-portfolio"
+          >All case studies <span aria-hidden="true">↗</span></a
+        >
+      </footer>
+    </div>
+  </body>
+</html>

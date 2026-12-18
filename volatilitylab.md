@@ -1,6 +1,6 @@
 # VolatilityLab
 
-[All projects](README.md) · [Repository](https://github.com/dongos-ai/volatilitylab) · [Five-page study](https://github.com/dongos-ai/volatilitylab/blob/main/docs/industry-study.pdf) · [Dashboard setup](https://github.com/dongos-ai/volatilitylab#quick-start)
+[All projects](README.md) · [**Change the forecast horizon**](https://dongos-ai.github.io/engineering-portfolio/#volatility) · [Repository](https://github.com/dongos-ai/volatilitylab) · [Five-page study](https://github.com/dongos-ai/volatilitylab/blob/main/docs/industry-study.pdf) · [Dashboard setup](https://github.com/dongos-ai/volatilitylab#quick-start)
 
 **Would a forecast for one industry improve if it could see the other nine?** A Python pipeline compares nine models on the same dates across ten US industries. A FastAPI service and React dashboard expose the forecasts, errors and uncertainty.
 
@@ -16,6 +16,12 @@ The 2005–2024 study compares a regression using each industry's own history wi
 | Twenty sessions | 0.95% higher | 10.62% higher |
 
 None of the [four planned comparisons](https://github.com/dongos-ai/volatilitylab/blob/main/research/industry/README.md#evidence-for-the-four-planned-comparisons) cleared the multiple-testing threshold. QLIKE measures forecast error on the variance scale. The experiment does not measure trading returns.
+
+## Does the start date matter?
+
+Two successive 20-session forecasts share 19 returns. Take every twentieth forecast instead, then change which of the first twenty dates starts the sequence. Each sequence has disjoint targets.
+
+In the value-weighted study, adding peer data reduced loss against own history in **6 of 20 starts**. Depending on the start, peer loss ranged from 5.01% higher to 3.49% lower. At five sessions the count was **4 of 5**. GJR-GARCH beat the peer model for every start at both horizons. The sequences reuse much of the same history across offsets, so counting wins is a sensitivity check. The paired tests above measure uncertainty.
 
 ## Reproduce the comparison
 

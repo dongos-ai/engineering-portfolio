@@ -1,41 +1,48 @@
-# Dong Luong · Engineering portfolio
+# Dong Luong · Software engineering and machine learning
 
-I study how much trust to put in a result. A market feed can pass its checksum with a stale price. A search model can score well while putting a coffee mug among running shoes. A citation can contain the right number and say the opposite of the source.
+[**Explore the interactive portfolio**](https://dongos-ai.github.io/engineering-portfolio/) · [One-page PDF](Dong-Luong-Engineering-Portfolio.pdf) · [Run the examples](#run-the-examples)
 
-[One-page portfolio](Dong-Luong-Engineering-Portfolio.pdf) · [Run the examples](#run-the-examples)
+A grader accepts an answer that breaks the puzzle rules. A market feed passes a checksum with a stale price. Both led me to the same question. **What can a passing test miss?**
 
-## Where to start
+## Start with a demo
 
-- **Software engineering.** [Kraken Replay](kraken-replay.md) reconstructs an order book in Python. Drop one update and compare the published prices with a clean replay.
-- **Machine learning.** [ESCI Product Search](esci-search.md) measures what survives model distillation. [Reward Verifier Study](reward-hack-patching.md) shows how one training seed can change an average.
-- **Quantitative research.** [VolatilityLab](volatilitylab.md) tests nine forecasting methods on the same dates. [Macro & Markets Lab](macro-markets-lab.md) shows how trade timing changes a backtest.
-- **Applied AI.** [Investment Committee Copilot](ai-ic-copilot.md) checks citations in a research memo. Try a false claim that passes the automated review.
+**[Change the grading rule](https://dongos-ai.github.io/engineering-portfolio/#reward)** to see how many answers actually solved the puzzle. **[Drop a market update](https://dongos-ai.github.io/engineering-portfolio/#kraken)** to see when the replay engine stops publishing. All six demos run in the browser using saved results and small examples. No account or installation is required.
 
-## Projects
+| Case study | What to look for | Demo |
+|---|---|---|
+| [Reward Verifier Study](reward-hack-patching.md) | The original grader accepted 9,544 of 10,000 answers. Only 828 used the inputs correctly. Compare 15 training runs with five matched seeds. | [Change rules](https://dongos-ai.github.io/engineering-portfolio/#reward) |
+| [Kraken Replay](kraken-replay.md) | A Python engine tested 26,493 simulated message omissions. The next checksum passed with stale depth in 11,778 trials. | [Drop an update](https://dongos-ai.github.io/engineering-portfolio/#kraken) |
+| [ESCI Product Search](esci-search.md) | On 8,956 judged lists, a reranker cut the share with an irrelevant top-four result from 25.09% to 20.55%. | [Move a product](https://dongos-ai.github.io/engineering-portfolio/#esci) |
+| [AI Memo Copilot](ai-ic-copilot.md) | A citation audit detects a thousandfold error in a dollar amount. One changed verb can still reverse the meaning. | [Test a claim](https://dongos-ai.github.io/engineering-portfolio/#copilot) |
+| [VolatilityLab](volatilitylab.md) | Across 20 possible starts, peer data improved 20-day forecasts over own history only six times in the value-weighted study. | [Switch benchmarks](https://dongos-ai.github.io/engineering-portfolio/#volatility) |
+| [Macro & Markets Lab](macro-markets-lab.md) | A separate ledger checks overnight returns and trading costs. An archived calendar puts 803 weekly oil reports on their publication dates. | [Change a fee](https://dongos-ai.github.io/engineering-portfolio/#macro) |
 
-| Code | What the evidence shows |
-|---|---|
-| [Kraken Replay](https://github.com/dongos-ai/kraken-replay) · Python, WebSockets, SQLite | [A missing update](https://github.com/dongos-ai/kraken-replay/blob/main/results/deep-update.json) leaves bid 26 wrong for one frame while all ten checksummed levels per side agree. |
-| [ESCI Product Search](https://github.com/dongos-ai/esci-product-search) · BM25, LambdaMART, ONNX | Across 8,956 judged queries, [irrelevant top-four results](https://github.com/dongos-ai/esci-product-search/blob/main/results/confirmatory/family1.md) fell from 25.09% to 20.55% of lists. The smaller model missed its quality target against the teacher. |
-| [VolatilityLab](https://github.com/dongos-ai/volatilitylab) · Python, FastAPI, React | [Twenty years of data](https://github.com/dongos-ai/volatilitylab/blob/main/docs/industry-study.pdf) show no reliable reduction in variance forecast error from adding other industries’ returns. |
-| [Reward Verifier Study](https://github.com/dongos-ai/reward-verifier-study) · PyTorch, GRPO | Across 15 runs with five matched seeds, [one seed](https://github.com/dongos-ai/reward-verifier-study/blob/main/reports/main/endpoints.csv) accounted for 56 of 63 remaining number-use violations under the patched rule. |
-| [Investment Committee Copilot](https://github.com/dongos-ai/ai-ic-copilot) · Python, Streamlit, BM25 | The [offline audit](https://github.com/dongos-ai/ai-ic-copilot/blob/main/copilot/example.py) keeps three of five fictional claims. It rejects a wrong percentage but can miss a verb that reverses the meaning. |
-| [Macro & Markets Lab](https://github.com/dongos-ai/macro-markets-lab) · pandas, Jupyter, Plotly | In a [historical SPY run](https://github.com/dongos-ai/macro-markets-lab/blob/main/docs/sample-run.md), raising the trading cost to 25 basis points erased the growth advantage at the reported precision. |
+The [ESCI development record](https://github.com/dongos-ai/esci-product-search/blob/main/docs/architecture.md) identifies the work done by AI agents. They wrote the implementation after the initial scaffold and ran the marked experiments.
 
 ## Run the examples
 
-Download the linked repository and run the command from its root with Python 3.12. The five commands use the standard library. The notebook example uses pandas. None of these examples needs a key, model weights or a live data feed.
+Use Python 3.12 from the root of each linked repository. These commands use the standard library and the files in the checkout. They need no keys, model weights or live data.
 
-| Project | First check |
+| Source | Command |
 |---|---|
-| [Kraken](https://github.com/dongos-ai/kraken-replay#what-can-a-checksum-miss) | `python scripts/check_replay.py` |
-| [ESCI](https://github.com/dongos-ai/esci-product-search#try-the-evaluator) | `python scripts/ranking_demo.py` |
-| [VolatilityLab](https://github.com/dongos-ai/volatilitylab#can-the-other-nine-industries-improve-a-volatility-forecast) | `python scripts/check_industry_scores.py` |
-| [Reward Verifier](https://github.com/dongos-ai/reward-verifier-study#try-the-three-grading-rules) | `python scripts/verify_results.py` |
-| [Copilot](https://github.com/dongos-ai/ai-ic-copilot#run-the-offline-example) | `python -m copilot.example` |
-| [Macro & Markets](https://github.com/dongos-ai/macro-markets-lab#try-the-execution-rule) | Run Cell 15 by itself in a fresh Jupyter kernel. |
+| [Reward Verifier · PyTorch, GRPO](https://github.com/dongos-ai/reward-verifier-study) | `python scripts/verify_results.py` |
+| [Kraken · Python, WebSockets, SQLite](https://github.com/dongos-ai/kraken-replay) | `python scripts/check_omissions.py` |
+| [ESCI · BM25, LambdaMART, ONNX](https://github.com/dongos-ai/esci-product-search) | `python scripts/ranking_demo.py` |
+| [Copilot · Streamlit, BM25](https://github.com/dongos-ai/ai-ic-copilot) | `python -m copilot.example` |
+| [VolatilityLab · FastAPI, React](https://github.com/dongos-ai/volatilitylab) | `python scripts/check_industry_scores.py` |
+| [Macro & Markets · pandas, Jupyter](https://github.com/dongos-ai/macro-markets-lab) | `python scripts/check_timing.py` |
 
-The case studies distinguish simulated examples from measured results. The [ESCI development record](https://github.com/dongos-ai/esci-product-search/blob/main/docs/architecture.md) describes the AI agents that wrote the implementation after the initial scaffold and ran the marked experiments.
+## How the site works
+
+Open [index.html](index.html) in a downloaded copy or visit the [live site](https://dongos-ai.github.io/engineering-portfolio/). The page uses plain HTML, CSS and JavaScript. Both fonts, the PDF and the [example data](assets/examples.js) are local. The site makes no requests to a model provider, a market feed or an analytics service.
+
+The [export script](tools/build_examples.py) runs Python code from the six projects. To verify the displayed data, put trusted checkouts with their original repository names beside this directory and run the following from this repository.
+
+```sh
+python -BIS tools/build_examples.py --check
+```
+
+Omit `--check` to refresh the data. The script reads published endpoints, replays four captures, runs synthetic examples and checks stored results. It does not train new models. [DM Sans](assets/dm-sans-LICENSE.txt) and [Newsreader](assets/newsreader-LICENSE.txt) use the SIL Open Font License.
 
 ## Aerospace GNC simulation
 
