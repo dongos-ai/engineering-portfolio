@@ -32,4 +32,4 @@ The demo constructs two short lists. A puts an exact result first and an unknown
 
 The benchmark cannot establish changes in sales or clicks. Possible exposure of starting checkpoints to the benchmark remains unresolved.
 
-**Authorship and access.** As the [development record](https://github.com/dongos-ai/esci-product-search/blob/main/docs/architecture.md) explains, AI agents wrote the implementation after the initial scaffold at the owner’s request. The repository identifies agent-run measurements. The public copy contains code, reports and aggregate data. Raw data and trained bundles are omitted.
+**Data access.** The [development record](https://github.com/dongos-ai/esci-product-search/blob/main/docs/architecture.md) explains how the study tracks access to test labels. The public copy contains code, reports and aggregate data. Raw data and trained bundles are omitted.

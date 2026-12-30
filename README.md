@@ -17,7 +17,7 @@ A grader accepts an answer that breaks the puzzle rules. A market feed passes a 
 | [VolatilityLab](volatilitylab.md) | Across 20 possible starts, peer data improved 20-day forecasts over own history only six times in the value-weighted study. | [Switch benchmarks](https://dongos-ai.github.io/engineering-portfolio/#volatility) |
 | [Macro & Markets Lab](macro-markets-lab.md) | A separate ledger checks overnight returns and trading costs. An archived calendar puts 803 weekly oil reports on their publication dates. | [Change a fee](https://dongos-ai.github.io/engineering-portfolio/#macro) |
 
-The [ESCI development record](https://github.com/dongos-ai/esci-product-search/blob/main/docs/architecture.md) identifies the work done by AI agents. They wrote the implementation after the initial scaffold and ran the marked experiments.
+The [ESCI development record](https://github.com/dongos-ai/esci-product-search/blob/main/docs/architecture.md) explains how the study splits the data and tracks access to test labels.
 
 ## Run the examples
 

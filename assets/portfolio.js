@@ -59,9 +59,9 @@ const projects = {
     method: [
       "The illustrated query is synthetic. The real evaluator averages over ties. Full-list nDCG gives higher ranks more weight. Irrelevant@4 measures the chance of at least one irrelevant item in the first four.",
       "The reranker retained 66.6% of the teacher’s improvement over tuned BM25 and missed its quality target. In a separate catalog test, just 28.55% of the learned system’s top-ten slots had a relevance label.",
-      'AI agents wrote the implementation after the initial scaffold and ran the experiments identified in the <a href="' +
+      'The <a href="' +
         github +
-        'esci-product-search/blob/main/docs/architecture.md">development record</a>. The public release includes code and aggregate evidence. Raw training data and model bundles are omitted.',
+        'esci-product-search/blob/main/docs/architecture.md">development record</a> explains how the study tracks access to test labels. The public release includes code and aggregate evidence. Raw training data and model bundles are omitted.',
     ],
     render: search,
   },
